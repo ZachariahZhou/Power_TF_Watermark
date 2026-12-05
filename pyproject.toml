@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "power-series-watermark"
+version = "0.1.0"
+description = "Frequency-domain watermarking for power system time series"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "torch>=2.1"]
+
+[project.optional-dependencies]
+ats = ["scikit-learn>=1.4"]
+
+[project.scripts]
+power-watermark = "power_watermark.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["power_watermark*"]
